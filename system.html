@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Солнечная система квеста</title>
+    <link rel="stylesheet" href="styly.css">
+</head>
+
+<body>
+    <h1>🌞 Собери солнечную систему!</h1>
+
+    <div class="solar-system">
+        <canvas id="stars"></canvas> <!-- Звёздный фон -->
+        <div class="sun"></div>
+
+        <!-- Орбиты планет -->
+        <div class="orbit mercury-orbit">
+            <div class="planet mercury" onclick="openPlanet('mercury')"></div>
+        </div>
+        <div class="orbit venus-orbit">
+            <div class="planet venus" onclick="openPlanet('venus')"></div>
+        </div>
+        <div class="orbit earth-orbit">
+            <div class="planet earth" onclick="openPlanet('earth')"></div>
+        </div>
+        <div class="orbit mars-orbit">
+            <div class="planet mars" onclick="openPlanet('mars')"></div>
+        </div>
+        <div class="orbit jupiter-orbit">
+            <div class="planet jupiter" onclick="openPlanet('jupiter')"></div>
+        </div>
+        <div class="orbit saturn-orbit">
+            <div class="planet saturn" onclick="openPlanet('saturn')"></div>
+        </div>
+        <div class="orbit uranus-orbit">
+            <div class="planet uranus" onclick="openPlanet('uranus')"></div>
+        </div>
+        <div class="orbit neptune-orbit">
+            <div class="planet neptune" onclick="openPlanet('neptune')"></div>
+        </div>
+    </div>
+
+    <script>
+        const planets = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+
+        // Показываем только собранные планеты
+        planets.forEach(p => {
+            if (localStorage.getItem(`${ p }_collected`) === 'true') {
+                const el = document.querySelector(`.${ p }`);
+                el.style.display = 'block'; // показываем планету
+                el.classList.add('collected'); // добавляем красивое выделение
+            }
+        });
+
+        function openPlanet(name) {
+            if (localStorage.getItem(`${ name }_collected`) === "true") {
+                window.location.href = `${ name }.html`; // переход к планете
+            } else {
+                alert("🔒 Эту планету нужно открыть через QR-код и пройти викторину!");
+            }
+        }
+    </script>
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const stars = [];
+        const STAR_COUNT = 200;
+
+        for (let i = 0; i < STAR_COUNT; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                speed: Math.random() * 0.5
+            });
+        }
+
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let star of stars) {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'white';
+                ctx.fill();
+
+                star.y += star.speed;
+                if (star.y > canvas.height) {
+                    star.y = 0;
+                    star.x = Math.random() * canvas.width;
+                }
+            }
+            requestAnimationFrame(animateStars);
+        }
+
+        animateStars();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+
+</html>

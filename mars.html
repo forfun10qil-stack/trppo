@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Планета Марс</title>
+</head>
+
+<body
+    style="background: radial-gradient(circle at center, #300, #100); color: white; text-align: center; font-family: sans-serif;">
+    <h2>🔴 Планета Марс</h2>
+    <p>Ответь на 3 вопроса, чтобы открыть эту планету!</p>
+
+    <form id="quiz-form">
+        <input type="hidden" name="planet" value="mars">
+        <p>1️⃣ Какая планета ближе к Солнцу — Земля или Марс?</p>
+        <input type="text" name="q1" required><br>
+        <p>2️⃣ Как называется самый большой вулкан Марса?</p>
+        <input type="text" name="q2" required><br>
+        <p>3️⃣ Сколько спутников у Марса?</p>
+        <input type="text" name="q3" required><br><br>
+        <button type="submit">Отправить ответы</button>
+    </form>
+
+    <script>
+        document.getElementById("quiz-form").addEventListener("submit", e => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            fetch("https://script.google.com/macros/s/AKfycbyK-JQ-SMKUNXNyOW0jSweOL044tp0rmk2OGGPI1RrveTUUO64VRRQdXSwvIbT6-wHwgg/exec", {
+                method: "POST",
+                body: formData
+            })
+                .then(() => {
+                    alert("✅ Отлично! Марс теперь твой 🔴");
+                    localStorage.setItem("mars_collected", "true");
+                    window.location.href = "system.html";
+                })
+                .catch(err => alert("Ошибка: " + err));
+        });
+    </script>
+</body>
+
+</html>
